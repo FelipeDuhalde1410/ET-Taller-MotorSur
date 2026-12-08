@@ -8,7 +8,7 @@ public class Automovil extends Vehiculo {
         super(marca, modelo, anoFabricacion, kilometraje, propietario, patente);
 
         //Patente
-        if (!getPatente().matches("[A-Z]{4}[0-9]{2} | [A-Z]{2}[0-9]{4}")) {
+        if (!getPatente().matches("[A-Z]{4}[0-9]{2}|[A-Z]{2}[0-9]{4}")) {
             throw new IllegalArgumentException("La patente del auto debe tener 4 letras y 2 dígitos, o 2 letras y 4 dígitos");
         }
         setCantidadPuertas(cantidadPuertas);
