@@ -25,5 +25,16 @@ public class PruebaPropietario {
         System.out.println("Patente: " + auto.getPatente());
         System.out.println("Propietario: " + auto.getPropietario().getNombreCompleto());
         System.out.println("Costo: $" + auto.calcularCostoMantencion());
+
+        System.out.println("Estado inicial: " + auto.getEstado());
+
+        auto.avanzarEstado();
+        System.out.println("Nuevo estado: " + auto.getEstado());
+
+        auto.avanzarEstado();
+        System.out.println("Nuevo estado: " + auto.getEstado());
+
+        auto.avanzarEstado();
+        System.out.println("Nuevo estado: " + auto.getEstado());
     }
 }

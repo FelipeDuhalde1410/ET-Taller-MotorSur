@@ -7,6 +7,7 @@ public abstract class Vehiculo {
     private int kilometraje;
     private Propietario propietario;
     private final String patente;
+    private String estado;
 
     //Constructor
     protected Vehiculo(String marca, String modelo, int anoFabricacion,
@@ -22,6 +23,9 @@ public abstract class Vehiculo {
             throw new IllegalArgumentException("La patente no puede estar vacía.");
         }
         this.patente = patente.trim().toUpperCase(java.util.Locale.ROOT);
+
+        //Estado
+        this.estado = "Recibido";
     }
 
 
@@ -87,5 +91,21 @@ public abstract class Vehiculo {
     //Patente
     public String getPatente() {
         return patente;
+    }
+
+    //Estado
+    public String getEstado() {
+        return estado;
+    }
+    public void avanzarEstado() {
+        if (estado.equals("Recibido")) {
+            estado = "En reparación";
+        } else if (estado.equals("En reparación")) {
+            estado = "Listo";
+        } else if (estado.equals("Listo")) {
+            estado = "Entregado";
+        } else {
+            throw new IllegalStateException("El vehículo ya fue entregado");
+        }
     }
 }
