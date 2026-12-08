@@ -4,8 +4,14 @@ public class Camion extends Vehiculo {
     private double capacidadCarga;
     private int cantidadEjes;
 
-    public Camion(String marca, String modelo, int anoFabricacion, int kilometraje, double capacidadCarga, int cantidadEjes, Propietario propietario) {
-        super(marca, modelo, anoFabricacion, kilometraje, propietario);
+    public Camion(String marca, String modelo, int anoFabricacion, int kilometraje,
+                  double capacidadCarga, int cantidadEjes, Propietario propietario,
+                  String patente) {
+        super(marca, modelo, anoFabricacion, kilometraje, propietario, patente);
+
+        if (!getPatente().matches("[A-Z]{4}[0-9]{2} | [A-Z]{2}[0-9]{4}")) {
+            throw new IllegalArgumentException("La patente del camión debe tener 4 letras y 2 dígitos, o 2 letras y 4 dígitos");
+        }
         setCapacidadCarga(capacidadCarga);
         setCantidadEjes(cantidadEjes);
     }

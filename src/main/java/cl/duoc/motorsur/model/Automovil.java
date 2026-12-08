@@ -4,8 +4,13 @@ public class Automovil extends Vehiculo {
     private int cantidadPuertas;
     private String combustible;
 
-    public Automovil(String marca, String modelo, int anoFabricacion, int kilometraje, int cantidadPuertas, String combustible, Propietario propietario) {
-        super(marca, modelo, anoFabricacion, kilometraje, propietario);
+    public Automovil(String marca, String modelo, int anoFabricacion, int kilometraje, int cantidadPuertas, String combustible, Propietario propietario, String patente) {
+        super(marca, modelo, anoFabricacion, kilometraje, propietario, patente);
+
+        //Patente
+        if (!getPatente().matches("[A-Z]{4}[0-9]{2} | [A-Z]{2}[0-9]{4}")) {
+            throw new IllegalArgumentException("La patente del auto debe tener 4 letras y 2 dígitos, o 2 letras y 4 dígitos");
+        }
         setCantidadPuertas(cantidadPuertas);
         setCombustible(combustible);
     }
@@ -30,10 +35,13 @@ public class Automovil extends Vehiculo {
                 (!combustible.equals("Bencina") &&
                         !combustible.equals("Diésel") &&
                         !combustible.equals("Eléctrico"))) {
-            throw new IllegalArgumentException("Combustible no valido (Bencina, Diesel, Electrico.");
+            throw new IllegalArgumentException("Combustible no valido (Bencina, Diesel, Electrico");
         }
         this.combustible = combustible;
     }
+
+
+    //Costo Mantencion
     @Override
     public int calcularCostoMantencion() {
         int costo = 45000;
@@ -46,4 +54,5 @@ public class Automovil extends Vehiculo {
 
         return costo;
     }
+
 }
