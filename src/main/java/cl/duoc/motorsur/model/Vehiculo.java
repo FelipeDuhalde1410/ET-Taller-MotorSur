@@ -1,6 +1,7 @@
 package cl.duoc.motorsur.model;
 
-public abstract class Vehiculo {
+public abstract class Vehiculo implements Gestionable {
+
     private String marca;
     private String modelo;
     private int anoFabricacion;
@@ -9,7 +10,7 @@ public abstract class Vehiculo {
     private final String patente;
     private String estado;
 
-    //Constructor
+    // Constructor
     protected Vehiculo(String marca, String modelo, int anoFabricacion,
                        int kilometraje, Propietario propietario, String patente) {
         setMarca(marca);
@@ -18,85 +19,93 @@ public abstract class Vehiculo {
         setKilometraje(kilometraje);
         setPropietario(propietario);
 
-        //Patente
+        // Patente
         if (patente == null || patente.isBlank()) {
             throw new IllegalArgumentException("La patente no puede estar vacía.");
         }
         this.patente = patente.trim().toUpperCase(java.util.Locale.ROOT);
 
-        //Estado
+        // Estado inicial
         this.estado = "Recibido";
     }
 
-
-    //Marca
+    // Marca
     public String getMarca() {
         return marca;
     }
+
     public void setMarca(String marca) {
         if (marca == null || marca.isBlank()) {
-            throw new IllegalArgumentException("La marca no puede estar vacia");
+            throw new IllegalArgumentException("La marca no puede estar vacía.");
         }
         this.marca = marca;
     }
 
-    //Modelo
+    // Modelo
     public String getModelo() {
         return modelo;
     }
+
     public void setModelo(String modelo) {
         if (modelo == null || modelo.isBlank()) {
-            throw new IllegalArgumentException("El modelo no puede estar vacio");
+            throw new IllegalArgumentException("El modelo no puede estar vacío.");
         }
         this.modelo = modelo;
     }
 
-    //Año Fabricacion
+    // Año de fabricación
     public int getAnoFabricacion() {
         return anoFabricacion;
     }
+
     public void setAnoFabricacion(int anoFabricacion) {
         if (anoFabricacion < 1980 || anoFabricacion > 2026) {
-            throw new IllegalArgumentException("El año de fabricacion debe ser entre 1980 e 2026");
+            throw new IllegalArgumentException(
+                    "El año de fabricación debe estar entre 1980 y 2026."
+            );
         }
         this.anoFabricacion = anoFabricacion;
     }
 
-    //Kilometraje
+    // Kilometraje
     public int getKilometraje() {
         return kilometraje;
     }
+
     public void setKilometraje(int kilometraje) {
-        if  (kilometraje < 0){
-            throw new IllegalArgumentException("El kilometraje no puede ser negativo");
+        if (kilometraje < 0) {
+            throw new IllegalArgumentException("El kilometraje no puede ser negativo.");
         }
         this.kilometraje = kilometraje;
     }
 
-    //Propietario
+    // Propietario
     public Propietario getPropietario() {
         return propietario;
     }
+
     public void setPropietario(Propietario propietario) {
         if (propietario == null) {
             throw new IllegalArgumentException("El propietario es obligatorio.");
         }
-
         this.propietario = propietario;
     }
 
-    //Costo Mantencion
+    // Costo de mantención
     public abstract int calcularCostoMantencion();
 
-    //Patente
+    // Patente
     public String getPatente() {
         return patente;
     }
 
-    //Estado
+    // Estado
+    @Override
     public String getEstado() {
         return estado;
     }
+
+    @Override
     public void avanzarEstado() {
         if (estado.equals("Recibido")) {
             estado = "En reparación";
@@ -105,7 +114,7 @@ public abstract class Vehiculo {
         } else if (estado.equals("Listo")) {
             estado = "Entregado";
         } else {
-            throw new IllegalStateException("El vehículo ya fue entregado");
+            throw new IllegalStateException("El vehículo ya fue entregado.");
         }
     }
 }
