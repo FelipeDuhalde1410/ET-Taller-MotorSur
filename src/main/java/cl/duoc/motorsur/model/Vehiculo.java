@@ -5,12 +5,14 @@ public abstract class Vehiculo {
     private String modelo;
     private int anoFabricacion;
     private int kilometraje;
+    private Propietario propietario;
 
-    protected Vehiculo(String marca, String modelo, int anoFabricacion, int kilometraje) {
+    protected Vehiculo(String marca, String modelo, int anoFabricacion, int kilometraje, Propietario propietario) {
         setMarca(marca);
         setModelo(modelo);
         setAnoFabricacion(anoFabricacion);
         setKilometraje(kilometraje);
+        setPropietario(propietario);
     }
 
 
@@ -56,6 +58,18 @@ public abstract class Vehiculo {
             throw new IllegalArgumentException("El kilometraje no puede ser negativo");
         }
         this.kilometraje = kilometraje;
+    }
+
+    //Propietario
+    public Propietario getPropietario() {
+        return propietario;
+    }
+    public void setPropietario(Propietario propietario) {
+        if (propietario == null) {
+            throw new IllegalArgumentException("El propietario es obligatorio.");
+        }
+
+        this.propietario = propietario;
     }
 
     //Costo Mantencion

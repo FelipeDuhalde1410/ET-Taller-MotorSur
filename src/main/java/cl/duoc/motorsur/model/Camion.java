@@ -4,8 +4,8 @@ public class Camion extends Vehiculo {
     private double capacidadCarga;
     private int cantidadEjes;
 
-    public Camion(String marca, String modelo, int anoFabricacion, int kilometraje, double capacidadCarga, int cantidadEjes) {
-        super(marca, modelo, anoFabricacion, kilometraje);
+    public Camion(String marca, String modelo, int anoFabricacion, int kilometraje, double capacidadCarga, int cantidadEjes, Propietario propietario) {
+        super(marca, modelo, anoFabricacion, kilometraje, propietario);
         setCapacidadCarga(capacidadCarga);
         setCantidadEjes(cantidadEjes);
     }

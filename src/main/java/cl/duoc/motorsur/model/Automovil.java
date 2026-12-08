@@ -4,8 +4,8 @@ public class Automovil extends Vehiculo {
     private int cantidadPuertas;
     private String combustible;
 
-    public Automovil(String marca, String modelo, int anoFabricacion, int kilometraje, int cantidadPuertas, String combustible) {
-        super(marca, modelo, anoFabricacion, kilometraje);
+    public Automovil(String marca, String modelo, int anoFabricacion, int kilometraje, int cantidadPuertas, String combustible, Propietario propietario) {
+        super(marca, modelo, anoFabricacion, kilometraje, propietario);
         setCantidadPuertas(cantidadPuertas);
         setCombustible(combustible);
     }

@@ -4,13 +4,11 @@ public class Motocicleta extends Vehiculo {
     private int cilindrada;
     private String tipoUso;
 
-    public Motocicleta(String marca, String modelo, int anoFabricacion, int kilometraje,
-                       int cilindrada, String tipoUso){
-        super(marca, modelo, anoFabricacion, kilometraje);
+    public Motocicleta(String marca, String modelo, int anoFabricacion, int kilometraje, int cilindrada, String tipoUso, Propietario propietario) {
+        super(marca, modelo, anoFabricacion, kilometraje, propietario);
         setCilindrada(cilindrada);
         setTipoUso(tipoUso);
     }
-
 
     //Cilindrada
     public int getCilindrada() {
