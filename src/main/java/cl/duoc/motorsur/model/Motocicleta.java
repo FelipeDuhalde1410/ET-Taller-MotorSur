@@ -4,8 +4,14 @@ public class Motocicleta extends Vehiculo {
     private int cilindrada;
     private String tipoUso;
 
-    public Motocicleta(String marca, String modelo, int anoFabricacion, int kilometraje, int cilindrada, String tipoUso, Propietario propietario) {
-        super(marca, modelo, anoFabricacion, kilometraje, propietario);
+    public Motocicleta(String marca, String modelo, int anoFabricacion, int kilometraje,
+                       int cilindrada, String tipoUso, Propietario propietario,
+                       String patente) {
+        super(marca, modelo, anoFabricacion, kilometraje, propietario, patente);
+
+        if (!getPatente().matches("[A-Z]{3}[0-9]{2}")) {
+            throw new IllegalArgumentException("La patente de la motocicleta debe tener 3 letras y 2 dígitos");
+        }
         setCilindrada(cilindrada);
         setTipoUso(tipoUso);
     }

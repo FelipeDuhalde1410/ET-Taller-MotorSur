@@ -6,13 +6,22 @@ public abstract class Vehiculo {
     private int anoFabricacion;
     private int kilometraje;
     private Propietario propietario;
+    private final String patente;
 
-    protected Vehiculo(String marca, String modelo, int anoFabricacion, int kilometraje, Propietario propietario) {
+    //Constructor
+    protected Vehiculo(String marca, String modelo, int anoFabricacion,
+                       int kilometraje, Propietario propietario, String patente) {
         setMarca(marca);
         setModelo(modelo);
         setAnoFabricacion(anoFabricacion);
         setKilometraje(kilometraje);
         setPropietario(propietario);
+
+        //Patente
+        if (patente == null || patente.isBlank()) {
+            throw new IllegalArgumentException("La patente no puede estar vacía.");
+        }
+        this.patente = patente.trim().toUpperCase(java.util.Locale.ROOT);
     }
 
 
@@ -74,4 +83,9 @@ public abstract class Vehiculo {
 
     //Costo Mantencion
     public abstract int calcularCostoMantencion();
+
+    //Patente
+    public String getPatente() {
+        return patente;
+    }
 }
