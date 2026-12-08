@@ -104,6 +104,17 @@ public abstract class Vehiculo implements Gestionable {
     public String getEstado() {
         return estado;
     }
+    public void recuperarEstado(String estadoGuardado) {
+        if (estadoGuardado == null ||
+                (!estadoGuardado.equals("Recibido") &&
+                        !estadoGuardado.equals("En reparación") &&
+                        !estadoGuardado.equals("Listo") &&
+                        !estadoGuardado.equals("Entregado"))) {
+            throw new IllegalArgumentException("El estado guardado no es válido.");
+        }
+
+        this.estado = estadoGuardado;
+    }
 
     @Override
     public void avanzarEstado() {
