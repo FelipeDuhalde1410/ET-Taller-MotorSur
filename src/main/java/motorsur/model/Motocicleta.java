@@ -1,4 +1,4 @@
-package cl.duoc.motorsur.model;
+package motorsur.model;
 
 public class Motocicleta extends Vehiculo {
     private int cilindrada;

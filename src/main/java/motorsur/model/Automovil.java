@@ -1,4 +1,4 @@
-package cl.duoc.motorsur.model;
+package motorsur.model;
 
 public class Automovil extends Vehiculo {
     private int cantidadPuertas;

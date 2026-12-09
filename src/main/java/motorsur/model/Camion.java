@@ -1,4 +1,4 @@
-package cl.duoc.motorsur.model;
+package motorsur.model;
 
 public class Camion extends Vehiculo {
     private double capacidadCarga;
