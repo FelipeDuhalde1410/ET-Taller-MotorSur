@@ -1,14 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.*?>
-<?import java.util.*?>
-<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane xmlns="http://javafx.com/javafx"
-            xmlns:fx="http://javafx.com/fxml"
-
-            prefHeight="400.0" prefWidth="600.0">
-
+<AnchorPane fx:controller="motorsur.controller.MainController" minHeight="660.0" minWidth="960.0" prefHeight="660.0" prefWidth="960.0" style="-fx-background-color: #edf2f7;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <Button fx:id="btnRegistrar" mnemonicParsing="false" prefHeight="38.0" prefWidth="126.0" style="-fx-background-color: #0f6b62; -fx-text-fill: #ffffff; -fx-background-radius: 7; -fx-font-weight: bold;" text="+ Nuevo vehículo" AnchorPane.rightAnchor="388.0" AnchorPane.topAnchor="102.0" />
+      <Button fx:id="btnEditar" mnemonicParsing="false" prefHeight="38.0" prefWidth="66.0" style="-fx-background-color: #ffffff; -fx-text-fill: #22344d; -fx-border-color: #cbd5e1; -fx-background-radius: 7; -fx-border-radius: 7; -fx-font-weight: bold;" text="Editar" AnchorPane.rightAnchor="526.0" AnchorPane.topAnchor="102.0" />
+      <Button fx:id="btnEliminar" mnemonicParsing="false" prefHeight="38.0" prefWidth="70.0" style="-fx-background-color: #fff5f5; -fx-text-fill: #9f1239; -fx-border-color: #fecdd3; -fx-background-radius: 7; -fx-border-radius: 7; -fx-font-weight: bold;" text="Eliminar" AnchorPane.rightAnchor="604.0" AnchorPane.topAnchor="102.0" />
+      <Label prefHeight="80.0" style="-fx-background-color: #142840; -fx-text-fill: #ffffff; -fx-font-size: 25px; -fx-font-weight: bold; -fx-padding: 0 24 0 24;" text="MotorSur  /  Vehículos en taller" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0" />
+      <TableView fx:id="tablaVehiculos" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-background-radius: 8; -fx-border-radius: 8; -fx-table-cell-border-color: #e2e8f0;" AnchorPane.bottomAnchor="64.0" AnchorPane.leftAnchor="24.0" AnchorPane.rightAnchor="388.0" AnchorPane.topAnchor="160.0">
+        <columns>
+          <TableColumn fx:id="colPatente" prefWidth="70.0" text="Patente" />
+          <TableColumn fx:id="colTipo" prefWidth="62.0" text="Tipo" />
+            <TableColumn fx:id="colMarca" prefWidth="68.0" text="Marca" />
+            <TableColumn fx:id="colModelo" prefWidth="74.0" text="Modelo" />
+            <TableColumn fx:id="colPropietario" prefWidth="94.0" text="Propietario" />
+            <TableColumn fx:id="colEstado" prefWidth="88.0" text="Estado" />
+            <TableColumn fx:id="colMantencion" prefWidth="90.0" text="Mantención" />
+        </columns>
+      </TableView>
+      <TextField fx:id="txtBusqueda" prefHeight="38.0" prefWidth="250.0" promptText="Buscar por patente, marca o modelo" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.leftAnchor="24.0" AnchorPane.topAnchor="102.0" />
+      <Label prefHeight="28.0" style="-fx-background-color: #dbeafe; -fx-text-fill: #1e3a8a; -fx-background-radius: 14; -fx-padding: 0 12; -fx-font-weight: bold;" text="Recibido" AnchorPane.bottomAnchor="18.0" AnchorPane.leftAnchor="24.0" />
+      <Label prefHeight="28.0" style="-fx-background-color: #fef3c7; -fx-text-fill: #854d0e; -fx-background-radius: 14; -fx-padding: 0 12; -fx-font-weight: bold;" text="En reparación" AnchorPane.bottomAnchor="18.0" AnchorPane.leftAnchor="108.0" />
+      <Label prefHeight="28.0" style="-fx-background-color: #dcfce7; -fx-text-fill: #166534; -fx-background-radius: 14; -fx-padding: 0 12; -fx-font-weight: bold;" text="Listo" AnchorPane.bottomAnchor="18.0" AnchorPane.leftAnchor="233.0" />
+      <Label prefHeight="28.0" style="-fx-background-color: #e2e8f0; -fx-text-fill: #334155; -fx-background-radius: 14; -fx-padding: 0 12; -fx-font-weight: bold;" text="Entregado" AnchorPane.bottomAnchor="18.0" AnchorPane.leftAnchor="298.0" />
+      <AnchorPane prefHeight="200.0" prefWidth="340.0" style="-fx-background-color: #ffffff; -fx-border-color: #cbd5e1; -fx-background-radius: 9; -fx-border-radius: 9;" AnchorPane.bottomAnchor="64.0" AnchorPane.rightAnchor="24.0" AnchorPane.topAnchor="102.0" />
+      <Label prefHeight="28.0" prefWidth="308.0" style="-fx-text-fill: #142840; -fx-font-size: 18px; -fx-font-weight: bold;" text="Ficha del vehículo" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="112.0" />
+      <Label prefHeight="20.0" prefWidth="308.0" style="-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold;" text="Datos del vehículo" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="143.0" />
+      <Label prefHeight="22.0" prefWidth="308.0" style="-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold;" text="Propietario · máximo 3 vehículos" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="307.0" />
+      <Label prefHeight="22.0" prefWidth="308.0" style="-fx-text-fill: #334155; -fx-font-size: 12px; -fx-font-weight: bold;" text="Datos por tipo de vehículo" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="404.0" />
+      <TextField fx:id="txtPatente" prefHeight="30.0" prefWidth="148.0" promptText="Patente" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="168.0" />
+      <TextField fx:id="txtMarca" prefHeight="30.0" prefWidth="148.0" promptText="Marca" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="204.0" />
+      <TextField fx:id="txtModelo" prefHeight="30.0" prefWidth="148.0" promptText="Modelo" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="204.0" />
+      <TextField fx:id="txtAnio" prefHeight="30.0" prefWidth="148.0" promptText="Año de fabricación" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="240.0" />
+      <TextField fx:id="txtKilometraje" prefHeight="30.0" prefWidth="148.0" promptText="Kilometraje" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="240.0" />
+      <TextField fx:id="txtRut" prefHeight="30.0" prefWidth="148.0" promptText="RUT" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="334.0" />
+      <TextField fx:id="txtTelefono" prefWidth="148.0" promptText="Teléfono (9 dígitos)" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="334.0" />
+      <TextField fx:id="txtPropietario" prefHeight="30.0" prefWidth="308.0" promptText="Nombre y apellidos" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="370.0" />
+      <TextField fx:id="txtPuertas" prefHeight="30.0" prefWidth="148.0" promptText="Puertas (auto)" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="431.0" />
+      <TextField fx:id="txtCilindrada" prefHeight="30.0" prefWidth="148.0" promptText="Cilindrada en cc (moto)" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="467.0" />
+      <TextField fx:id="txtCarga" prefHeight="30.0" prefWidth="148.0" promptText="Carga en t (camión)" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="503.0" />
+      <TextField fx:id="txtEjes" prefHeight="30.0" prefWidth="148.0" promptText="Ejes (camión)" style="-fx-background-color: #f8fafc; -fx-prompt-text-fill: #53657d; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="503.0" />
+      <ComboBox fx:id="cmbTipo" prefHeight="30.0" prefWidth="148.0" promptText="Tipo de vehículo" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5; -fx-text-base-color: #334155;" AnchorPane.rightAnchor="201.0" AnchorPane.topAnchor="168.0" />
+      <ComboBox fx:id="cmbEstado" prefHeight="30.0" prefWidth="308.0" promptText="Estado · Recibido al ingresar" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5; -fx-text-base-color: #334155;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="276.0" />
+      <ComboBox fx:id="cmbCombustible" prefHeight="30.0" prefWidth="148.0" promptText="Combustible (auto)" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5; -fx-text-base-color: #334155;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="431.0" />
+      <ComboBox fx:id="cmbUsoMoto" prefHeight="30.0" prefWidth="148.0" promptText="Uso (moto)" style="-fx-background-color: #f8fafc; -fx-border-color: #cbd5e1; -fx-background-radius: 5; -fx-border-radius: 5; -fx-text-base-color: #334155;" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="467.0" />
+      <Button fx:id="btnCancelar" cancelButton="true" mnemonicParsing="false" prefHeight="34.0" prefWidth="94.0" style="-fx-background-color: #ffffff; -fx-text-fill: #22344d; -fx-border-color: #cbd5e1; -fx-background-radius: 7; -fx-border-radius: 7; -fx-font-weight: bold;" text="Cancelar" AnchorPane.rightAnchor="169.0" AnchorPane.topAnchor="549.0" />
+      <Button fx:id="btnGuardar" defaultButton="true" mnemonicParsing="false" prefHeight="34.0" prefWidth="116.0" style="-fx-background-color: #0f6b62; -fx-text-fill: #ffffff; -fx-background-radius: 7; -fx-font-weight: bold;" text="Guardar" AnchorPane.rightAnchor="41.0" AnchorPane.topAnchor="549.0" />
+   </children>
 </AnchorPane>
