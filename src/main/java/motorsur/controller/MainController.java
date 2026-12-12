@@ -15,6 +15,9 @@ import motorsur.model.Automovil;
 import motorsur.model.Camion;
 import motorsur.model.Motocicleta;
 import motorsur.model.Vehiculo;
+import motorsur.dao.VehiculoDAOJdbc;
+import motorsur.repository.VehiculoRepository;
+import java.sql.SQLException;
 
 import java.text.NumberFormat;
 import java.util.Locale;
@@ -58,13 +61,29 @@ public class MainController {
     private final ObservableList<Vehiculo> vehiculos =
             FXCollections.observableArrayList();
 
+    private final VehiculoRepository repository =
+            new VehiculoRepository(new VehiculoDAOJdbc());
+
     @FXML
     private void initialize() {
         configurarSelectores();
         configurarTabla();
         configurarBusqueda();
+        cargarVehiculos();
         configurarBotones();
         actualizarCamposPorTipo();
+    }
+
+    private void cargarVehiculos() {
+        try {
+            vehiculos.setAll(repository.obtenerTodos());
+        } catch (SQLException e) {
+            Alert alerta = new Alert(Alert.AlertType.ERROR);
+            alerta.setTitle("Error de base de datos");
+            alerta.setHeaderText("No se pudieron cargar los vehículos");
+            alerta.setContentText(e.getMessage());
+            alerta.showAndWait();
+        }
     }
 
     private void configurarSelectores() {
